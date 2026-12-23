@@ -2,7 +2,7 @@
 
 Erstelle kurze MP4-Clips aus Text oder einem Startbild und vertone sie mit Musik oder der Windows-Stimme. Raven öffnet ein eigenes deutsches Desktopfenster. Die Bildberechnung läuft über ComfyUI auf deinem PC.
 
-**[Windows-ZIP herunterladen](https://github.com/schmeisser10/raven-studio/releases/latest)** · [Anleitung](Anleitung.txt) · [Frühere Versionen](https://github.com/schmeisser10/raven-studio/releases)
+**[Windows-ZIP 0.6 direkt herunterladen](https://github.com/schmeisser10/raven-studio/releases/download/v0.6.0/Raven-Studio-0.6-Windows.zip) · [Modelle herunterladen](#modelldownload) · [Erster Clip](#der-erste-clip)** · [Anleitung](Anleitung.txt) · [Frühere Versionen](https://github.com/schmeisser10/raven-studio/releases)
 
 *Local Windows desktop interface for ComfyUI, Wan 2.1 and Wan 2.2. Text-to-video, image-to-video, MP4 audio mixing, German UI and offline model recommendations.*
 
@@ -19,6 +19,29 @@ Erstelle kurze MP4-Clips aus Text oder einem Startbild und vertone sie mit Musik
 3. **Start.cmd** doppelklicken. Unter **Einrichtung** den Ordner mit `python_embeded` und `ComfyUI` wählen. Raven startet die portable Version ohne Browser. Bei anderen Installationen ComfyUI selbst auf Port 8188 starten.
 4. Unter **Einrichtung → Modellpaket** das gewünschte Modell auswählen. **Laden und prüfen** lädt nach Rückfrage die fehlenden Dateien von [Comfy-Org](https://huggingface.co/Comfy-Org) in die Standardordner und prüft die SHA-256-Werte. Neu starten, falls ComfyUI die Dateien noch nicht erkennt. Die ZIP enthält keine Modelle.
 5. Im **Studio** auf **Modell prüfen** klicken. Das prüft GPU, Namen und Knoten. Erst ein erfolgreicher Render bestätigt, dass die Hardware ausreicht.
+
+## Modelldownload
+
+**Ein Modell reicht für den ersten Clip.** Für ein Startfoto wähle Wan 2.2 · 5B. Für einen schnellen Test ohne Bild eignet sich Wan 2.1 · 1.3B.
+
+| Paket | Komplett ab leerem Modellordner | Zusätzlich bei installiertem Wan 2.1 · 1.3B |
+|---|---:|---:|
+| Wan 2.1 · 1.3B | 9,9 GB | 0 GB |
+| Wan 2.2 · 5B | 18,3 GB | 11,5 GB |
+| Wan 2.1 · 14B | 21,4 GB | 14,4 GB |
+| Wan 2.2 · A14B | 35,8 GB | 28,8 GB |
+
+Das sind gerundete Schätzwerte aus dem Raven-Modellkatalog für den Speicherplatz auf der SSD. Alle Pakete teilen sich den Textencoder. Das 5B-Modell benötigt einen eigenen Bilddecoder. Raven erkennt vorhandene Dateien beim Download anhand ihres Namens im jeweiligen Standardordner unter `ComfyUI/models` und prüft ihren Inhalt.
+
+### Während des Downloads
+
+1. Lass Raven und das schwarze Startfenster geöffnet. Im Startfenster zeigt curl den Fortschritt der aktuellen Datei. Bei der nächsten Datei beginnt die Anzeige wieder bei null.
+2. **Prüfe Datei** bedeutet, dass Raven die Prüfsumme berechnet. Dabei kann der Netzwerkverkehr auf null sinken. Warte, bis Raven die Prüfung aller Dateien abgeschlossen hat.
+3. Wähle im Studio das heruntergeladene Modell und klicke auf **Modell prüfen**. Falls es fehlt, starte ComfyUI und Raven nach Abschluss des Downloads neu.
+
+### Wenn der Download abbricht
+
+Lass die Datei mit der Endung `.part` im Ordner. Wähle dasselbe Paket und klicke erneut auf **Laden und prüfen**. Raven versucht, den Download fortzusetzen. Bei einer falschen Prüfsumme verschiebe nur die ausdrücklich genannte Datei aus dem Modellordner und starte die Prüfung erneut.
 
 ## Der erste Clip
 
