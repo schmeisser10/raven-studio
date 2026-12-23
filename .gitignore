@@ -1,8 +1,11 @@
 Projekte/
+Tools/
 __pycache__/
 *.pyc
 *.mp4
 *.safetensors
 *.part
-.env*
 *.log
+.env*
+Lokal.json
+ffmpeg.exe

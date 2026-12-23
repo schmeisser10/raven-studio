@@ -1,0 +1,38 @@
+name: Raven Studio 0.6 Windows
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/desktop-06.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest -v test_desktop
+  publish:
+    needs: desktop
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Geprüftes Windows-Paket veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir Raven-Studio-0.6
+          cp README.md Raven.py engine.py media_tools.py advisor.py catalog.py Start.cmd Anleitung.txt Raven-Studio-0.6/
+          zip -qr Raven-Studio-0.6-Windows.zip Raven-Studio-0.6
+          unzip -t Raven-Studio-0.6-Windows.zip
+          gh release create v0.6.0 Raven-Studio-0.6-Windows.zip --target "$GITHUB_SHA" --title "Raven Studio 0.6 · Windows Desktop" --notes "Windows-ZIP entpacken und Start.cmd öffnen. Neue Desktop-Oberfläche mit festen Reitern, lokaler Modellberatung, Startbild, Warteschlange, Musik und Windows-Sprecher. Python mit Tcl/Tk und für KI-Videos ComfyUI erforderlich. Modelle separat herunterladen. Bestehende Projekte vorher sichern. Experimentelle Version."

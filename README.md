@@ -1,79 +1,61 @@
-# Raven Studio 0.4 – lokale KI-Videos mit ComfyUI unter Windows
+# Raven Studio 0.6 · KI-Videos für Windows
 
-Raven Studio erstellt aus einer Textbeschreibung kurze MP4-Videos ohne Ton. Die deutsche Oberfläche läuft im Browser auf deinem PC. Wähle **Wan 2.1 1.3B** für schnelle Entwürfe oder **Wan 2.2 A14B** für einen Versuch mit mehr Details. Raven erstellt den Workflow und schickt ihn an deine lokale ComfyUI-Installation. Du musst dafür keine Knoten verbinden.
+Erstelle kurze MP4-Clips aus Text oder einem Startbild und vertone sie mit Musik oder der Windows-Stimme. Raven öffnet ein eigenes deutsches Desktopfenster. Die Bildberechnung läuft über ComfyUI auf deinem PC.
 
-*English summary: German-language Windows interface for local text-to-video generation with ComfyUI, Wan 2.1 and Wan 2.2. Includes live progress, reusable project settings and MP4 export.*
+**[Windows-ZIP herunterladen](https://github.com/schmeisser10/raven-studio/releases/latest)** · [Anleitung](Anleitung.txt) · [Frühere Versionen](https://github.com/schmeisser10/raven-studio/releases)
 
-**Status:** Experimentelle Version für Windows 11. Die Auftragsverarbeitung wurde mit simulierten Antworten geprüft. Für die Kombination aus Grafikkarte, Treiber und Modell ist ein eigener Test nötig. ComfyUI und Modellgewichte sind separate Downloads.
+*Local Windows desktop interface for ComfyUI, Wan 2.1 and Wan 2.2. Text-to-video, image-to-video, MP4 audio mixing, German UI and offline model recommendations.*
 
-## Schnellstart bei vorhandenem ComfyUI
+## Was ist neu?
 
-1. Auf GitHub **Code → Download ZIP** wählen und das Archiv vollständig in einen beschreibbaren Ordner entpacken.
-2. ComfyUI starten und im Browser [127.0.0.1:8188](http://127.0.0.1:8188) prüfen. Die Konsole geöffnet lassen.
-3. Im Ordner mit dieser README auf **Start.cmd** doppelklicken. Raven öffnet eine eigene lokale Browserseite. Beim nächsten Start kann die Adresse wechseln.
-4. Modell auswählen und **Modell prüfen** anklicken. Die Prüfung kontrolliert GPU-Erkennung, Dateinamen und benötigte ComfyUI-Knoten. Erst ein fertiger Clip bestätigt, dass die Berechnung funktioniert.
-5. Für den ersten Versuch **2 Sekunden**, **Klein**, **Querformat** und **30 Schritte** wählen. Diesen Text einfügen und **Video erstellen** anklicken.
+- Feste Navigation mit fünf Schaltflächen. Beim Wechsel startet der Inhalt oben. Das helle Design kombiniert Lavendel, Violett und Türkis.
+- Der Modell-Tipp reagiert auf deutsche und englische Stichwörter, ein Startbild, Stil, Kamera, Dauer und den gemeldeten Grafikspeicher. **Übernehmen** ändert die Auswahl. Der Tipp verwendet lokale Regeln und startet weder Downloads noch einen externen KI-Dienst. Er ist keine Qualitätsgarantie.
+- Im Studio zeigt die Zusammenfassung auch an, wenn du einen Sprechertext eingetragen hast.
 
-> A bright red toy car rolls slowly from left to right across a white table. Fixed camera, soft daylight, plain background.
+## Installation und Update
 
-6. Nach dem Export unter **Projekte → Öffnen** das Ergebnis ansehen. Für eine Variante **Wiederverwenden** anklicken und nur eine Einstellung ändern.
+1. Windows-ZIP vollständig in einen neuen, beschreibbaren Ordner entpacken. Für ein Update Raven schließen und den bisherigen Ordner `Projekte` sowie bei Bedarf `Lokal.json` und `Tools` in den neuen Ordner kopieren. Eine ältere Version erst nach einem erfolgreichen Test entfernen.
+2. [Python für Windows](https://www.python.org/downloads/windows/) in der 64-Bit-Version mit Tcl/Tk verwenden, empfohlen 3.12 oder 3.13. Für KI-Videos brauchst du ein funktionierendes [ComfyUI](https://github.com/Comfy-Org/ComfyUI/releases) für deine Grafikkarte. Bereits installierte Modelle bleiben dort. Ohne ComfyUI kannst du vorhandene Videos vertonen.
+3. **Start.cmd** doppelklicken. Unter **Einrichtung** den Ordner mit `python_embeded` und `ComfyUI` wählen. Raven startet die portable Version ohne Browser. Bei anderen Installationen ComfyUI selbst auf Port 8188 starten.
+4. Unter **Einrichtung → Modellpaket** das gewünschte Modell auswählen. **Laden und prüfen** lädt nach Rückfrage die fehlenden Dateien von [Comfy-Org](https://huggingface.co/Comfy-Org) in die Standardordner und prüft die SHA-256-Werte. Neu starten, falls ComfyUI die Dateien noch nicht erkennt. Die ZIP enthält keine Modelle.
+5. Im **Studio** auf **Modell prüfen** klicken. Das prüft GPU, Namen und Knoten. Erst ein erfolgreicher Render bestätigt, dass die Hardware ausreicht.
 
-## Erstinstallation
+## Der erste Clip
 
-- Installiere [Python für Windows](https://www.python.org/downloads/windows/) in der 64-Bit-Version, zum Beispiel Python 3.13 mit Tcl/Tk. Der Starter sucht auch nach dem Python-Launcher und Python im PATH.
-- Lade aus den [ComfyUI-Veröffentlichungen](https://github.com/Comfy-Org/ComfyUI/releases) das zu deiner GPU passende Windows-Portable-Paket. Entpacke es vollständig. Bei AMD heißt die Startdatei je nach Paket etwa `run_amd_gpu.bat`. Halte den Grafiktreiber aktuell.
-- Raven benötigt eine von ComfyUI erkannte GPU. Das portable ComfyUI nutzt sein eigenes Python. Für die Raven-Oberfläche selbst sind keine zusätzlichen pip-Pakete nötig.
-- Plane SSD-Speicher für ComfyUI, Videomodelle, Textencoder, Projektkopien und Ausgaben ein. Die beiden großen Wan-2.2-Dateien allein belegen zusammen rund 28,6 GB. Speicherbedarf und Renderzeit steigen mit Dauer und Auflösung.
+Wähle **Wan 2.2 · 5B**, 3 Sekunden, Klein und unter **Feinschliff** 24 Schritte. Beschreibe eine sichtbare Bewegung. Beispiel:
 
-### Modell-Dateien
+> A sailboat glides across a calm lake at sunrise. Ripples spread behind the boat. Steady wide shot.
 
-Alle Zielordner liegen unter `ComfyUI/models/`. Den Dateinamen beim Speichern beibehalten. Die ersten beiden Dateien brauchst du für **beide** Modelle.
+Wähle bei Bedarf **Startbild wählen**. Das aktiviert 5B. Bilder bis 30 MB werden an die lokale ComfyUI-Instanz übergeben. Wähle anschließend **Video erstellen**. Weitere Aufträge kannst du in die Warteschlange legen. Die Prozentanzeige bezieht sich auf die Rechenschritte, danach folgen Bilddecodierung und Export. Lass Raven bis zum Ende geöffnet.
 
-| Verwendung | Datei und Download | Zielordner |
-|---|---|---|
-| Texteingabe | [umt5_xxl_fp8_e4m3fn_scaled.safetensors](https://huggingface.co/Comfy-Org/Wan-2.1/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors) | `text_encoders` |
-| Bilddecoder | [wan_2.1_vae.safetensors](https://huggingface.co/Comfy-Org/Wan-2.1/resolve/main/split_files/vae/wan_2.1_vae.safetensors) | `vae` |
-| Wan 2.1 1.3B | [wan2.1_t2v_1.3B_fp16.safetensors](https://huggingface.co/Comfy-Org/Wan-2.1/resolve/main/split_files/diffusion_models/wan2.1_t2v_1.3B_fp16.safetensors) | `diffusion_models` |
-| Wan 2.2 A14B, Phase 1 | [wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors](https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/diffusion_models/wan2.2_t2v_high_noise_14B_fp8_scaled.safetensors) | `diffusion_models` |
-| Wan 2.2 A14B, Phase 2 | [wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors](https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/diffusion_models/wan2.2_t2v_low_noise_14B_fp8_scaled.safetensors) | `diffusion_models` |
-
-**Automatischer Download für Wan 2.2:** Starte `Modelle-laden.cmd`, wähle den Ordner `ComfyUI_windows_portable` und bestätige den Download. Das Skript nutzt curl.exe, lädt nur die beiden A14B-Dateien und prüft ihre SHA-256-Prüfsummen. Lade Textencoder und Bilddecoder separat. Starte ComfyUI nach Änderungen neu.
-
-## Welche Einstellung verändert was?
-
-| Einstellung | Praktische Wirkung |
+| Modell | Einsatz als Ausgangspunkt |
 |---|---|
-| Dauer | 2, 3, 5, 6, 8, 10 oder 12 Sekunden bei 16 Bildern/s. Ab 6 Sekunden experimentell. Das Motiv kann sich verändern. |
-| Format und Auflösung | Quer, hoch oder quadratisch. Mit „Klein“ testen, anschließend die Auflösung erhöhen. |
-| Schritte | 16 bis 50 Rechenschritte. Mehr Schritte kosten Zeit und verlängern den Clip nicht. |
-| Stil und Kamera | Ergänzen englische Anweisungen. Für einen unveränderten Prompt beide auf „Wie beschrieben“ lassen. |
-| Textgewichtung | Erhöht oder senkt den Einfluss der Beschreibung. Bei verzerrten Bildern „Ausgewogen“ probieren. |
-| Seed | Gleiche Zahl für vergleichbare Versuche. Leer lassen für eine neue Variante. |
-| Ausschlüsse | Beschreibt unerwünschte Merkmale, etwa „subtitles, watermark“. Die Wirkung ist nicht garantiert. |
+| Wan 2.1 · 1.3B | Schnelle Vorschau mit Text |
+| Wan 2.2 · 5B | Text oder Startbild, Bewegung und Kamerafahrten |
+| Wan 2.1 · 14B | Detailaufnahmen mit einem größeren Modell |
+| Wan 2.2 · A14B | Zwei Modellphasen, hoher Speicherbedarf |
 
-Englische Prompts mit einem Motiv und einer eindeutigen Bewegung sind ein guter Ausgangspunkt. Raven übersetzt nicht automatisch. Die Prozentanzeige bezieht sich auf die Rechenschritte. Anschließend muss ComfyUI die Einzelbilder und die MP4 erzeugen.
+Über fünf Sekunden ist die Generierung experimentell. Bei Speicherfehlern zuerst **Feinschliff → Speichersparendes Profil** und bei Bedarf zwei Sekunden testen. Mehr Schritte verlängern die Berechnung, nicht den Film. Ein fester Seed hilft beim Vergleich. Die Textgewichtung verändert den Einfluss der Beschreibung.
 
-## Projekte, Daten und Updates
+## Musik und Sprache
 
-Jeder neue Auftrag erhält einen Unterordner in `Projekte`. Ein erfolgreiches Projekt enthält die MP4, den tatsächlich gesendeten Text in `Prompt.txt`, die Einstellungen in `Projekt.json` und den ComfyUI-Auftrag in `Workflow.json`. Unter **Prompt und Modellnachweis** erscheinen die im Auftragsverlauf hinterlegten Modellnamen, sofern verfügbar.
+**Einmalig:** Im Reiter **Ton** auf **FFmpeg einrichten** klicken. Raven installiert nach Rückfrage das Paket imageio-ffmpeg 0.6.0 per pip im lokalen Ordner Tools. Alternativ ffmpeg.exe neben Start.cmd ablegen.
 
-ComfyUI behält eine zweite Kopie in `ComfyUI/output/Raven`. **MP4 importieren** kopiert ältere Videos in die Projektliste. Frühere Einstellungen lassen sich daraus nicht wiederherstellen. Vor Updates den Ordner `Projekte` sichern und in die neue Raven-Version kopieren.
-
-Raven nutzt für die Generierung den lokalen ComfyUI-Server. Der Modelldownload kontaktiert Hugging Face. Veröffentliche nur die gewünschten Videos. Projektdateien können private Prompts enthalten. Teile weder deinen Projektordner noch die temporäre Studio-Adresse.
-
-## Wenn etwas nicht funktioniert
-
-| Problem | Nächster Schritt |
+| Ziel | So geht es |
 |---|---|
-| Raven startet nicht | Python mit Tcl/Tk prüfen. Im Raven-Ordner eine Eingabeaufforderung öffnen und `python Raven.py` ausführen, um den Fehler zu sehen. |
-| Keine Verbindung | Beide Konsolen offen halten. ComfyUI auf Port 8188 starten und die neue Raven-Seite über `Start.cmd` öffnen. |
-| Modell fehlt | Dateinamen und Zielordner mit der Tabelle vergleichen. Für A14B beide Phasen herunterladen. |
-| Grafikspeicher voll | Zuerst „Klein“ und 2 Sekunden testen. Andere GPU-Programme schließen oder Wan 2.1 wählen. |
-| Balken steht | Live-Protokoll und ComfyUI-Konsole prüfen. Laden und Export liefern nicht immer Prozentwerte. |
-| Raven vorzeitig geschlossen | ComfyUI kann weiterrechnen. Die fertige Datei aus dem Ausgabeordner importieren. |
+| Eigene Musik | Eigene Audiodatei wählen. Kurze Musik bei Bedarf wiederholen. |
+| Hintergrund | Abendlicht, Puls oder Horizont wählen. Diese drei Stücke werden aus programmierten Melodien erzeugt. |
+| Nur Stimme | Ohne Musik wählen und Sprechertext eingeben. Die Windows-Standardstimme liest ihn vor. |
+| Beides | Musik wählen und den Text eintragen. Raven senkt die Hintergrundlautstärke ab. |
+| Stumm | Ohne Musik auswählen und Sprechertext leeren. |
+| Vorhandene MP4 | Ton auswählen und **MP4 auswählen und vertonen** anklicken. Das erzeugt eine Kopie mit neuer Tonspur. |
 
-## Für Entwickler
+Für neue Clips nach der Tonauswahl zurück ins **Studio** wechseln und **Video erstellen** drücken. Die Stimme beginnt am Anfang und endet spätestens mit dem Clip. Für fünf Sekunden reichen meist acht bis zehn Wörter. Geräusche passend zum Bild und Lippensynchronisation werden nicht automatisch generiert.
 
-`Raven.py` startet einen lokalen HTTP-Server, erstellt den Workflow und liest Live-Ereignisse über WebSocket sowie Ergebnisse aus dem ComfyUI-Verlauf. `Studio.html` enthält die Oberfläche. `models22.py` lädt die zwei großen Modelle auf Wunsch. Die Software lädt keine Modellgewichte ins Repository.
+## Projekte und Fehlerhilfe
 
-Weitere Informationen zu den separaten Komponenten und ihren Nutzungsbedingungen findest du bei [ComfyUI](https://github.com/Comfy-Org/ComfyUI), [Wan 2.1](https://github.com/Wan-Video/Wan2.1) und [Wan 2.2](https://github.com/Wan-Video/Wan2.2).
+Unter **Projekte** startet ein Doppelklick den Windows-Player. **Übernehmen** lädt die Einstellungen für eine Variante. Die fertige Tonfassung liegt in `Projekte`, die stumme Rohfassung in `ComfyUI/output/Raven`. Bei Problemen mit der Tonspur lässt sich die Rohfassung nachträglich vertonen.
+
+Raven.log enthält Verlauf und Fehler. ComfyUI.log entsteht bei automatischem Start. Das Schließen beendet die lokale Warteschlange. Beim Abbrechen keine anderen Aufträge auf demselben Server ausführen. Private Projekte, Sprechertexte, Protokolle und lokale Pfade nicht veröffentlichen.
+
+**Testversion.** Modellqualität, Laufzeiten, GPU- und Sprachunterstützung hängen vom System ab. Beachte die Bedingungen der separat geladenen Komponenten [Wan 2.1](https://github.com/Wan-Video/Wan2.1), [Wan 2.2](https://github.com/Wan-Video/Wan2.2) und [ComfyUI](https://github.com/Comfy-Org/ComfyUI).

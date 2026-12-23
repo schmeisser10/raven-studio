@@ -1,21 +1,63 @@
-RAVEN STUDIO 0.4  |  Windows 11
+RAVEN STUDIO 0.6 | Windows-Desktop · Testversion
 
-1. ZIP vollständig in einen beschreibbaren Ordner entpacken. Alte Version behalten.
-2. ComfyUI wie bisher mit der AMD-Startdatei öffnen. Port 8188 verwenden.
-3. Start.cmd doppelklicken. Raven öffnet eine lokale Browserseite. Beide Konsolen geöffnet lassen.
-   Die Browseradresse ändert sich bei jedem Neustart. Nicht Studio.html direkt öffnen.
-4. Modell wählen und auf „Modell prüfen“ klicken. Raven wechselt nie automatisch zum kleineren Modell.
-   Modelle-laden.cmd nur verwenden, falls die beiden Wan-2.2-Dateien fehlen.
-5. Mit 5 Sekunden, Mittel und 30 Schritten beginnen. Für mehr Dauer zuerst 6 oder 8 Sekunden und Klein probieren.
-   Längere Clips sind einzelne Berechnungen. Bei Speicherfehlern Auflösung und Dauer verringern.
-   Keine Garantie auf durchgehende Bewegung. 16 Bilder/s, technisch 16 × Sekunden + 1 Einzelbilder.
-6. Unter Projekte auf Öffnen klicken. Die MP4 startet im Standardplayer von Windows.
-   „Wiederverwenden“ übernimmt die Einstellungen samt Seed. Für eine andere Variante den Seed leeren.
-   Details zeigen die Namen der im ComfyUI-Auftrag protokollierten Videomodelle.
-   Stil und Kamera fügen englische Anweisungen zum Prompt hinzu.
-7. Alte MP4-Dateien über MP4 importieren aus ComfyUI/output/Raven auswählen.
-   Das kopiert sie in Projekte. Alte Einstellungen werden nicht rekonstruiert.
-8. Neue fertige Clips liegen auch in ComfyUI/output/Raven. Die Projektkopie braucht zusätzlichen Speicher.
-   Für ein Backup den gesamten Ordner Projekte kopieren. Erst nach beendetem Export schließen.
-   Schließen von Raven stoppt ComfyUI nicht. Unterbrochene Exporte aus ComfyUI/output/Raven importieren.
-   Lokale Oberfläche ohne Cloud. Beenden mit Strg+C im Raven-Fenster.
+1. ZIP vollständig in einen neuen, beschreibbaren Ordner entpacken.
+   Python 3.12 oder 3.13 mit Tcl/Tk und ComfyUI Windows Portable wie bei Raven 0.4 weiterverwenden.
+   Für einen Umzug bei geschlossenem Raven den bisherigen Ordner Projekte in diesen Ordner kopieren.
+   Keine Modellordner verschieben. Die bisherigen Versionen bleiben separat nutzbar.
+
+2. Start.cmd doppelklicken. Das Startfenster minimieren, nicht schließen.
+   Unter Einrichtung den Ordner ComfyUI_windows_portable auswählen, der python_embeded und ComfyUI enthält.
+   Raven versucht das vorhandene ComfyUI auf Port 8188 zu verwenden oder startet den Server ohne Browser.
+   Bei einer anderen Installation ComfyUI selbst starten. Das manuell gestartete ComfyUI kann seinen eigenen Browser öffnen.
+   Bei einem Serverstart durch Raven steht die Ausgabe in ComfyUI.log neben Start.cmd.
+
+3. Unter Einrichtung das gewünschte Modell wählen und auf „Laden und prüfen“ klicken.
+   Der Download erfolgt nach Rückfrage von Hugging Face über curl.exe. Fortschritt im Startfenster.
+   Die Dateien werden im Standardverzeichnis anhand ihrer Prüfsummen kontrolliert.
+   Unterordner oder andere Modellpfade können zu doppelten Downloads führen.
+   Bereits installierte Modelle unter Studio zuerst mit „Modell prüfen“ testen.
+   Wenn neue Modelle fehlen, Raven und ComfyUI schließen, dann Start.cmd erneut ausführen.
+
+   Wan 2.2 · 5B     Text oder Startbild, 24 Bilder/s. Eigener Decoder. Empfohlener erster Versuch.
+   Wan 2.1 · 1.3B   Schnelle Textentwürfe, 16 Bilder/s.
+   Wan 2.1 · 14B    Text, ein größeres Videomodell, 16 Bilder/s.
+   Wan 2.2 · A14B   Text, zwei Modellphasen, 16 Bilder/s. Hoher Speicherbedarf.
+
+4. Unter Ton einmal „FFmpeg einrichten“ drücken. Das lädt per pip imageio-ffmpeg 0.6.0 in Tools.
+   Alternativ vorhandenes ffmpeg.exe neben Start.cmd ablegen. Ohne Ton ist FFmpeg für Raven optional.
+   Wähle eine eigene MP3, WAV, FLAC, M4A, AAC oder OGG oder eines der drei synthetischen Musikstücke.
+   Die Musik entsteht aus fest programmierten Akkorden und Rhythmen. Sie folgt nicht automatisch dem Bild.
+   Optional Sprechertext eingeben. Raven nutzt die installierte Windows-Standardstimme über System.Speech.
+   Stimme ohne Musik: „Ohne Musik“ wählen und Sprechertext eintragen. Der Text wird am Videoende abgeschnitten.
+   Bei einer Kombination mit Sprache wird die Hintergrundspur leiser gemischt.
+   Für bestehende MP4 „MP4 auswählen und vertonen“ verwenden. Es entsteht eine eigene Kopie unter Projekte.
+   Eine vorhandene Tonspur wird in der Kopie ersetzt. Hierfür ist keine GPU-Berechnung nötig.
+
+5. Unter Studio „Beispiel“ oder eine englische Bewegungsbeschreibung eingeben.
+   Zum Testen 3 s, Klein und 24 Schritte. Feinschliff > Speichersparendes Profil setzt diese Werte.
+   Bildformate PNG, JPG und WebP bis 30 MB. Ein Startbild wählt 5B. Bei anderer Modellwahl das Bild entfernen.
+   Ab 6 Sekunden experimentell. Bei HIP out of memory zuerst die Länge und die Auflösung verringern.
+   Mehr Rechenschritte verlängern die Berechnung, nicht den Film. Der Seed bestimmt den Zufallsstart.
+   Die Prozentanzeige betrifft die Rechenschritte. Modellladen und MP4-Export kommen hinzu.
+
+6. Video erstellen startet eine Aufgabe. „In Warteschlange“ speichert weitere Aufträge bis zum Beenden.
+   Die Warteschlange läuft nacheinander. Beim Schließen geht sie verloren. Energiesparmodus des PCs beachten.
+   Abbruch betrifft nur den aktuellen ComfyUI-Auftrag. Für einen vollständigen Stopp zuerst die Warteschlange leeren.
+   Keine parallelen fremden Aufträge auf demselben Server starten. Alte Server können Interrupt global ausführen.
+   Fertige Videos unter Projekte per Doppelklick öffnen oder die Einstellungen übernehmen.
+   Die MP4 in ComfyUI/output/Raven ist die stumme Rohfassung. Die fertige Tonfassung liegt in Projekte.
+   Bei Tonfehlern kann die gespeicherte stumme MP4 später vertont werden.
+
+Hinweise
+Raven.log enthält Verlauf und Fehler, Lokal.json den Installationspfad. Projektdateien können Texte, Pfade
+und Sprechertext enthalten. Startbilder werden in den lokalen ComfyUI-Eingabeordner kopiert.
+Private Ordner und Protokolle nicht veröffentlichen. Keine automatische Cloud-Vertonung oder Lippensynchronisation.
+Dies ist eine Desktop-Anwendung mit Python, kein eigenständiger EXE-Installer.
+
+Neu in 0.6
+Die obere Navigation bleibt fest. Nur der Inhalt der aktiven Seite scrollt.
+Der grüne Tipp unter dem Prompt bewertet Text, Startbild, Dauer, Stil, Kamerawunsch und
+den von ComfyUI gemeldeten gesamten Grafikspeicher. „Übernehmen“ wählt das Modell.
+Der Tipp ist eine lokale Faustregel. Er installiert keine Dateien und bewertet keine Ergebnisse.
+„Modell prüfen“ kontrolliert die Verfügbarkeit. Bei Bedarf unter Einrichtung das Paket laden.
+Für einen stummen Clip „Ohne Musik“ und leeren Sprechertext verwenden.
