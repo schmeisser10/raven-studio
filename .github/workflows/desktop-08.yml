@@ -1,0 +1,38 @@
+name: Raven Studio 0.8 Windows
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/desktop-08.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  desktop:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python -m unittest -v test_desktop test_local
+  publish:
+    needs: desktop
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Geprüftes Windows-Paket veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          mkdir Raven-Studio-0.8
+          cp README.md LICENSE Hinweise.txt Raven.png Raven.ico Raven.py engine.py media_tools.py advisor.py appearance.py controls.py hardware.py prompt_local.py catalog.py Start.cmd Anleitung.txt Raven-Studio-0.8/
+          zip -qr Raven-Studio-0.8-Windows.zip Raven-Studio-0.8
+          unzip -t Raven-Studio-0.8-Windows.zip
+          gh release create v0.8.0 Raven-Studio-0.8-Windows.zip --target "$GITHUB_SHA" --title "Raven Studio 0.8 · Windows Desktop" --notes "Raven Studio im neuen Raben-Design. Hell und Dunkel lassen sich jederzeit wechseln, F1 hilft im aktuellen Reiter. Mit lokaler Übersetzung, GPU-Auswahl und sieben Modellvarianten. Windows-ZIP vollständig entpacken und Start.cmd öffnen. Python mit Tcl/Tk und ComfyUI Portable für Videogenerierung erforderlich. Vorhandene Projekte vorher sichern. Details in der README."

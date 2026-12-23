@@ -1,4 +1,4 @@
-RAVEN STUDIO 0.6 | Windows-Desktop · Testversion
+RAVEN STUDIO 0.8 | Windows-Desktop · Testversion
 
 1. ZIP vollständig in einen neuen, beschreibbaren Ordner entpacken.
    Python 3.12 oder 3.13 mit Tcl/Tk und ComfyUI Windows Portable wie bei Raven 0.4 weiterverwenden.
@@ -8,7 +8,7 @@ RAVEN STUDIO 0.6 | Windows-Desktop · Testversion
 2. Start.cmd doppelklicken. Das Startfenster minimieren, nicht schließen.
    Unter Einrichtung den Ordner ComfyUI_windows_portable auswählen, der python_embeded und ComfyUI enthält.
    Raven versucht das vorhandene ComfyUI auf Port 8188 zu verwenden oder startet den Server ohne Browser.
-   Bei einer anderen Installation ComfyUI selbst starten. Das manuell gestartete ComfyUI kann seinen eigenen Browser öffnen.
+   Für die Geräteprüfung ist das portable Paket erforderlich. Das manuell gestartete ComfyUI kann seinen eigenen Browser öffnen.
    Bei einem Serverstart durch Raven steht die Ausgabe in ComfyUI.log neben Start.cmd.
 
 3. Unter Einrichtung das gewünschte Modell wählen und auf „Laden und prüfen“ klicken.
@@ -35,7 +35,7 @@ RAVEN STUDIO 0.6 | Windows-Desktop · Testversion
 
 5. Unter Studio „Beispiel“ oder eine englische Bewegungsbeschreibung eingeben.
    Zum Testen 3 s, Klein und 24 Schritte. Feinschliff > Speichersparendes Profil setzt diese Werte.
-   Bildformate PNG, JPG und WebP bis 30 MB. Ein Startbild wählt 5B. Bei anderer Modellwahl das Bild entfernen.
+   Bildformate PNG, JPG und WebP bis 30 MB. Ein Startbild verwendet 5B oder eine Bildvariante. Bei anderer Modellwahl das Bild entfernen.
    Ab 6 Sekunden experimentell. Bei HIP out of memory zuerst die Länge und die Auflösung verringern.
    Mehr Rechenschritte verlängern die Berechnung, nicht den Film. Der Seed bestimmt den Zufallsstart.
    Die Prozentanzeige betrifft die Rechenschritte. Modellladen und MP4-Export kommen hinzu.
@@ -54,10 +54,19 @@ und Sprechertext enthalten. Startbilder werden in den lokalen ComfyUI-Eingabeord
 Private Ordner und Protokolle nicht veröffentlichen. Keine automatische Cloud-Vertonung oder Lippensynchronisation.
 Dies ist eine Desktop-Anwendung mit Python, kein eigenständiger EXE-Installer.
 
-Neu in 0.6
+Navigation und Modell-Tipp
 Die obere Navigation bleibt fest. Nur der Inhalt der aktiven Seite scrollt.
 Der grüne Tipp unter dem Prompt bewertet Text, Startbild, Dauer, Stil, Kamerawunsch und
 den von ComfyUI gemeldeten gesamten Grafikspeicher. „Übernehmen“ wählt das Modell.
 Der Tipp ist eine lokale Faustregel. Er installiert keine Dateien und bewertet keine Ergebnisse.
 „Modell prüfen“ kontrolliert die Verfügbarkeit. Bei Bedarf unter Einrichtung das Paket laden.
 Für einen stummen Clip „Ohne Musik“ und leeren Sprechertext verwenden.
+
+Raven 0.8 · Farben und Hilfe
+Oben rechts wechselst du zwischen Hell und Dunkel. Unter Einrichtung → Design
+gibt es dieselbe Auswahl. Raven merkt sich die Einstellung in Design.txt.
+F1 öffnet die Hilfe zum aktuellen Reiter. Escape schließt sie wieder.
+Das Raben-Icon gehört zum App-Fenster. Das separate Startfenster kann weiterhin
+das Windows-Terminalsymbol haben. Die Grafikdateien im Programmordner belassen.
+
+Die Nutzungshinweise findest du über Einrichtung → Gut zu wissen.

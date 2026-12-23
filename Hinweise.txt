@@ -1,0 +1,33 @@
+Raven Studio · Gut zu wissen
+
+Du kannst Raven kostenlos und ohne Konto verwenden. Der Quellcode steht unter
+der MIT-Lizenz, soweit die Mitwirkenden daran eigene Rechte haben. Den Text
+findest du in LICENSE. Wenn du Raven weitergibst, lass die Lizenz dabei.
+
+Was gehört zu Raven?
+Der Code wurde mit KI-Unterstützung erstellt. Für rein KI-erzeugte Bestandteile,
+das KI-generierte Rabenmotiv, fremde Software und Modelle sowie deine Eingaben
+und Videos erheben wir keinen eigenen Urheberrechtsanspruch.
+
+Die Modelle, ComfyUI, Python und die optionalen Werkzeuge werden separat
+bezogen. Für sie gelten ihre jeweiligen Bedingungen. Das gilt auch, wenn du
+Videos kommerziell nutzen möchtest. Links stehen in der README.
+
+Deine Daten
+Raven verarbeitet Prompts, Startbilder und Ton lokal. Für die Einrichtung
+verbinden sich die Downloadwerkzeuge mit den jeweiligen Anbietern. Sie erhalten
+dabei Verbindungsdaten wie die IP-Adresse. Prüfe eigene ComfyUI-Erweiterungen
+separat. Fotos liegen auch im ComfyUI-Eingabeordner, Rohfassungen im
+Ausgabeordner. In Projektdateien und Protokollen können Texte und Pfade stehen.
+Wenn du ein Video zeigen möchtest, genügt normalerweise die fertige MP4.
+
+Vor dem Teilen
+Verwende Bilder, Musik und Stimmen, für die du die passenden Rechte hast.
+Frage erkennbare Personen vor einer Veröffentlichung um Erlaubnis. Mach bei
+realistisch wirkenden KI-Aufnahmen deutlich, dass sie künstlich erzeugt sind.
+Raven fügt keine verlässliche automatische KI-Kennzeichnung hinzu.
+
+Zum Ausprobieren
+Raven ist eine Testversion. Sichere wichtige Projekte vor einem Update.
+Wir können keine fehlerfreie Funktion auf jeder Hardware zusagen.
+Zwingende gesetzliche Rechte und Haftung bleiben unberührt.

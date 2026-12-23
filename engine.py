@@ -1,5 +1,5 @@
 import sys,subprocess
-import catalog,media_tools
+import catalog,media_tools,hardware
 import json, random, threading, time, urllib.request, urllib.error
 from pathlib import Path
 from urllib.parse import urlencode
@@ -28,8 +28,22 @@ def graph(prompt,w,h,n,models,steps=30,seed=1,negative="",cfg=None,idx=0,image=N
         key=str(len(g)+1)
         g[key]=dict(class_type=kind,inputs=inputs)
         return [key,0]
+    if idx==4:
+        ck=add('CheckpointLoaderSimple',ckpt_name=models[0])
+        enc=add('CLIPLoader',clip_name=models[1],type='ltxv')
+        pos=add('CLIPTextEncode',clip=enc,text=prompt)
+        neg=add('CLIPTextEncode',clip=enc,text=negative)
+        cond=add('LTXVConditioning',positive=pos,negative=neg,frame_rate=24.)
+        latent=add('EmptyLTXVLatentVideo',width=w,height=h,length=n,batch_size=1)
+        add('SamplerCustom',model=ck,add_noise=True,noise_seed=seed,cfg=cfg or 3.,positive=cond,negative=['5',1],sampler=['8',0],sigmas=['9',0],latent_image=latent)
+        add('KSamplerSelect',sampler_name='res_multistep')
+        add('LTXVScheduler',steps=steps,max_shift=2.05,base_shift=.95,stretch=True,terminal=.1,latent=latent)
+        frames=add('VAEDecode',samples=['7',0],vae=['1',2])
+        movie=add('CreateVideo',images=frames,fps=24.)
+        add('SaveVideo',video=movie,filename_prefix='Raven/Clip',format='mp4',codec='h264')
+        return g
     unet,clip,vae=models[:3]
-    big=len(models)==4
+    big=idx==3
     net=add('UNETLoader',unet_name=unet,weight_dtype='default')
     net=add('ModelSamplingSD3',model=net,shift=5.0 if big else 8.0)
     enc=add('CLIPLoader',clip_name=clip,type='wan')
@@ -53,19 +67,31 @@ def graph(prompt,w,h,n,models,steps=30,seed=1,negative="",cfg=None,idx=0,image=N
         g['6']=dict(class_type='Wan22ImageToVideoLatent',inputs=args)
         g['2']['inputs']['shift']=5.
         g['7']['inputs'].update(sampler_name='uni_pc',scheduler='simple')
+    if idx in (5,6):
+        photo=add('LoadImage',image=image)
+        vision=add('CLIPVisionLoader',clip_name=models[3])
+        encoded=add('CLIPVisionEncode',clip_vision=vision,image=photo,crop='center')
+        g['6']=dict(class_type='WanImageToVideo',inputs=dict(positive=pos,negative=neg,vae=v,width=w,height=h,length=n,batch_size=1,start_image=photo,clip_vision_output=encoded))
+        g['7']['inputs'].update(positive=['6',0],negative=['6',1],latent_image=['6',2])
+        g['2']['inputs']['shift']=5.
     frames=add('VAEDecode',samples=out,vae=v)
     movie=add('CreateVideo',images=frames,fps=24.0 if idx==0 else 16.0)
     add('SaveVideo',video=movie,filename_prefix='Raven/Clip',format='mp4',codec='h264')
     return g
 
+selected=None
 def check(idx):
     devices=api('system_stats')['devices']
-    gpu=next((d for d in devices if d['type']!='cpu' and d['vram_total']>0),None)
+    gpu=hardware.active({'devices':devices})
     if not gpu:raise RuntimeError('Keine GPU in ComfyUI erkannt.')
     info=api('object_info')
+    if not selected or not hardware.matches(selected,gpu) or idx not in hardware.admitted(selected,info):raise ValueError('Modell für die aktive Grafikkarte nicht freigegeben. GPU erneut prüfen.')
     fileset=[x[2] for x in catalog.files(idx)]
     models=[]
-    for name,key,file in zip(['UNETLoader','CLIPLoader','VAELoader','UNETLoader'],['unet_name','clip_name','vae_name','unet_name'],fileset):
+    loaders=[('UNETLoader','unet_name'),('CLIPLoader','clip_name'),('VAELoader','vae_name'),('UNETLoader','unet_name')]
+    if idx==4:loaders[0]=('CheckpointLoaderSimple','ckpt_name')
+    if idx in (5,6):loaders[3]=('CLIPVisionLoader','clip_name')
+    for (name,key),file in zip(loaders,fileset):
         options=info[name]['input']['required'][key][0]
         match=next((x for x in options if x.replace(chr(92),'/').split('/')[-1].lower()==file.lower()),None)
         if not match:raise RuntimeError('Modell fehlt: '+file+' – Modellwahl prüfen. Danach ComfyUI neu starten.')
@@ -181,13 +207,14 @@ def render(c,mode):
     seed=int(c['seed']) if c['seed'] else random.randrange(2**40)
     if secs not in (2,3,5,6,8,10,12) or steps not in (16,24,30,40,50) or not 0<=seed<2**53:raise ValueError('Einstellungen prüfen. Seed muss eine positive ganze Zahl oder 0 sein.')
     if not c['prompt'].strip():raise ValueError('Beschreibung fehlt.')
-    cfg=([5.,6.,5.,3.5][idx])+float(c['strength'])
+    cfg=([5.,6.,5.,3.5,3.,5.,5.][idx])+float(c['strength'])
     prompt='. '.join(x for x in [c['prompt'].strip(),styles[int(c['style'])],cameras[int(c['camera'])]] if x)
     image=None
+    if idx in (5,6) and not c.get('image'):raise ValueError('Startbild fehlt.')
     if c.get('image'):
-        if idx!=0:raise ValueError('Startbilder benötigen Wan 2.2 · 5B.')
+        if idx not in (0,5,6):raise ValueError('Modell unterstützt kein Startbild.')
         image=upload(c['image'])
-    fps=24 if idx==0 else 16
+    fps=24 if idx in (0,4) else 16
     g=graph(prompt,w,h,fps*secs+1,models,steps,seed,c['negative'],cfg,idx,image)
     title=c['title'].strip() or c['prompt'][:36]
     folder=create(title)
@@ -214,6 +241,8 @@ def render(c,mode):
         first=None
         poll=0
         labels=phases if big else phases[:7]+['Video berechnen']+(['Startbild laden'] if image else [])+phases[11:]
+        if idx==4:labels=['','LTX laden','Textmodell laden','Beschreibung','Ausschlüsse','Bildrate','Bildfolge','Video berechnen','Sampler','Zeitplan']+phases[11:]
+        if idx in (5,6):labels=phases[:6]+['Bild vorbereiten','Video berechnen','Bilddecoder','Startbild','Bildmodell','Bild analysieren']+phases[11:]
         misses=0
         while True:
             if cancelled.is_set():
@@ -260,7 +289,7 @@ def render(c,mode):
                 raise RuntimeError('Abgebrochen. ComfyUI-Konsole prüfen.')
             record=job.get('prompt')
             if isinstance(record,list) and len(record)>2 and isinstance(record[2],dict):
-                data['confirmed']=[x['inputs']['unet_name'] for x in record[2].values() if x.get('class_type')=='UNETLoader']
+                data['confirmed']=[x['inputs'].get('unet_name',x['inputs'].get('ckpt_name')) for x in record[2].values() if x.get('class_type') in ('UNETLoader','CheckpointLoaderSimple')]
             for output in job['outputs'].values():
                 for items in output.values():
                     if not isinstance(items,list):continue

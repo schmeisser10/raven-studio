@@ -11,6 +11,14 @@ rows=[
 ('2.2','diffusion_models','wan2.2_t2v_high_noise_14B_fp8_scaled',14.4,'cad711ae211c8b23455ec68cd6a190a33a3d874234a77eb57266d73f8f0e6c9f'),
 ('2.2','diffusion_models','wan2.2_t2v_low_noise_14B_fp8_scaled',14.4,'e71b96d7c82e638694c5e7fb98fac4bfb0e4ddc5fbbb4b1df40da8f0f1278a97')]
 sets=[[0,4,1],[3,4,5],[2,4,5],[6,4,5,7]]
+models+=['LTX-Video · 2B 0.9.5','Wan 2.1 · Bild 480p','Wan 2.1 · Bild 720p']
+rows.extend([
+('ltx','checkpoints','ltx-video-2b-v0.9.5',6.35,'720d15c9f19f7d0f6b2a92bbbc34410e2cfb2f6856a100b38f734fbf973d4adf'),
+('t5','text_encoders','t5xxl_fp16',9.8,'6e480b09fae049a72d2a8c5fbccb8d3e92febeb233bbe9dfe7256958a9167635'),
+('2.1','diffusion_models','wan2.1_i2v_480p_14B_fp8_scaled',16.5,'b2de21b99b2e72cb0ff15253b07e926f26e7cf1b7e229efc32f94ad1f1ed9395'),
+('2.1','diffusion_models','wan2.1_i2v_720p_14B_fp8_scaled',16.5,'6d7a34b63b70eb608324e546d979167a5e787ac6bca3528e63f54a11572d66aa'),
+('2.1','clip_vision','clip_vision_h',1.27,'64a7ef761bfccbadbaa3da77366aac4185a6c58fa5de5f589b42a65bcc21f161')])
+sets.extend([[8,9],[10,4,5,12],[11,4,5,12]])
 def files(idx):
     return [(v,folder,name+'.safetensors',size,digest) for v,folder,name,size,digest in [rows[i] for i in sets[idx]]]
 def download(idx,root,notify):
@@ -23,6 +31,8 @@ def download(idx,root,notify):
             if shutil.disk_usage(p.parent).free+(part.stat().st_size if part.exists() else 0)<gb*1e9:raise ValueError('Zu wenig Speicher auf der SSD.')
             notify('Download · '+name)
             url='https://huggingface.co/Comfy-Org/Wan-'+ver+'/resolve/main/split_files/'+sub+'/'+name
+            if ver=='ltx':url='https://huggingface.co/Lightricks/LTX-Video/resolve/main/'+name
+            if ver=='t5':url='https://huggingface.co/Comfy-Org/Mochi-Preview/resolve/main/split_files/text_encoders/'+name
             ret=subprocess.run(['curl.exe','-q','-fL','--proto','=https','--retry','3','-C','-','-o',str(part),url])
             if ret.returncode and not part.exists():raise ValueError('Download fehlgeschlagen. Internetverbindung prüfen.')
         notify('Prüfe Datei · '+name)

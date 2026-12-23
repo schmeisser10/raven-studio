@@ -24,6 +24,26 @@ class Desktop(unittest.TestCase):
         import Raven as r
         with patch.object(r,'runthread'),patch.object(r.Studio,'valid',return_value=False):
             ui=r.Studio()
+            import appearance, tempfile, tkinter
+            from pathlib import Path
+            with tempfile.TemporaryDirectory() as d,patch.object(appearance,'PREF',Path(d)/'Design.txt'):
+                ui.choose_theme('Dunkel')
+                self.assertEqual(ui.prompt.cget('background'),appearance.DARK['field'])
+                self.assertEqual(ui.render_button.cget('background'),'#57fba8')
+                ui.toggle.invoke()
+                self.assertEqual(appearance.PREF.read_text(),'Hell')
+                self.assertEqual(ui.prompt.cget('background'),appearance.LIGHT['field'])
+                ui.choose_theme('Dunkel')
+                self.assertTrue(ui.logo.width()>0)
+                for i in range(5):
+                    ui.select(i)
+                    ui.help_page()
+                    child=ui.grab_current()
+                    self.assertIn(appearance.TABS[i][0],child.title())
+                    child.destroy()
+            self.assertFalse(ui.allowed)
+            ui.options_for([0,1,4])
+            self.assertNotIn(r.C.models[3],ui.choices['download']['values'])
             try:
                 for size in ('980x640','1200x820'):
                     ui.geometry(size)

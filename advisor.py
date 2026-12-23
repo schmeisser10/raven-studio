@@ -4,7 +4,7 @@ import re
 def suggest(text,image=False,seconds=3,vram=0,style=0,camera=0):
     s=text.casefold()
     if image:
-        return 0,'Das Startbild braucht den Bildmodus. Den unterstützt hier nur 5B.'
+        return 0,'5B unterstützt Startbilder mit geringerem Speicherbedarf.'
     if re.search(r'\b(test|preview|entwurf|vorschau|draft|storyboard|skizze|probefahrt)\b',s):
         return 1,'Für eine Vorschau kannst du den Bildaufbau mit dem kleinen Modell prüfen.'
     if vram and vram<10:

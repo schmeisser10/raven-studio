@@ -9,3 +9,5 @@ __pycache__/
 .env*
 Lokal.json
 ffmpeg.exe
+Sprache/
+Design.txt
