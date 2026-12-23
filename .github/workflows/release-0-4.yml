@@ -1,0 +1,29 @@
+name: Raven Studio 0.4 – Windows ZIP
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-0-4.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Paket aus geprüftem Stand erstellen und veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION_SHA: ec69bb7686a2beb77f1e6d03a25d9e17c00dc283
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/zipball/$VERSION_SHA" > source.zip
+          unzip -q source.zip -d source
+          mkdir Raven
+          for f in README.md .gitignore Raven.py Studio.html Start.cmd Anleitung.txt models22.py Modelle-laden.cmd; do
+            cp source/*/"$f" Raven/
+          done
+          zip -qr Raven-Studio-0.4-Windows.zip Raven
+          unzip -t Raven-Studio-0.4-Windows.zip
+          gh release create v0.4.0 Raven-Studio-0.4-Windows.zip --target "$VERSION_SHA" --title "Raven Studio 0.4 für Windows" --notes "Raven-Studio-0.4-Windows.zip herunterladen, vollständig entpacken und README.md lesen. Start über Start.cmd. Enthält die deutsche Oberfläche, Modellwahl für Wan 2.1 und Wan 2.2, Fortschrittsanzeige und lokale Projektverwaltung. Python, ComfyUI und Modellgewichte sind separat erforderlich. Experimentelle Version."
