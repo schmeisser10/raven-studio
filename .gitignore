@@ -1,0 +1,8 @@
+Projekte/
+__pycache__/
+*.pyc
+*.mp4
+*.safetensors
+*.part
+.env*
+*.log
