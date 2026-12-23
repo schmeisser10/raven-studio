@@ -1,0 +1,21 @@
+RAVEN STUDIO 0.4  |  Windows 11
+
+1. ZIP vollständig in einen beschreibbaren Ordner entpacken. Alte Version behalten.
+2. ComfyUI wie bisher mit der AMD-Startdatei öffnen. Port 8188 verwenden.
+3. Start.cmd doppelklicken. Raven öffnet eine lokale Browserseite. Beide Konsolen geöffnet lassen.
+   Die Browseradresse ändert sich bei jedem Neustart. Nicht Studio.html direkt öffnen.
+4. Modell wählen und auf „Modell prüfen“ klicken. Raven wechselt nie automatisch zum kleineren Modell.
+   Modelle-laden.cmd nur verwenden, falls die beiden Wan-2.2-Dateien fehlen.
+5. Mit 5 Sekunden, Mittel und 30 Schritten beginnen. Für mehr Dauer zuerst 6 oder 8 Sekunden und Klein probieren.
+   Längere Clips sind einzelne Berechnungen. Bei Speicherfehlern Auflösung und Dauer verringern.
+   Keine Garantie auf durchgehende Bewegung. 16 Bilder/s, technisch 16 × Sekunden + 1 Einzelbilder.
+6. Unter Projekte auf Öffnen klicken. Die MP4 startet im Standardplayer von Windows.
+   „Wiederverwenden“ übernimmt die Einstellungen samt Seed. Für eine andere Variante den Seed leeren.
+   Details zeigen die Namen der im ComfyUI-Auftrag protokollierten Videomodelle.
+   Stil und Kamera fügen englische Anweisungen zum Prompt hinzu.
+7. Alte MP4-Dateien über MP4 importieren aus ComfyUI/output/Raven auswählen.
+   Das kopiert sie in Projekte. Alte Einstellungen werden nicht rekonstruiert.
+8. Neue fertige Clips liegen auch in ComfyUI/output/Raven. Die Projektkopie braucht zusätzlichen Speicher.
+   Für ein Backup den gesamten Ordner Projekte kopieren. Erst nach beendetem Export schließen.
+   Schließen von Raven stoppt ComfyUI nicht. Unterbrochene Exporte aus ComfyUI/output/Raven importieren.
+   Lokale Oberfläche ohne Cloud. Beenden mit Strg+C im Raven-Fenster.
